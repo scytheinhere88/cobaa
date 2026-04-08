@@ -1,0 +1,353 @@
+/* ════════════════════════════════════════════════════════════
+   DORVE ADMIN — Global Override CSS v4
+   Loaded last to defeat ALL blue inline styles and page <style> blocks
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Kill all blue on buttons ────────────────────────────────── */
+.btn-primary, button.btn-primary, a.btn-primary,
+input[type="submit"].btn-primary,
+.action-btn.btn-primary,
+.btn-run-checks,
+.btn-resolve,
+button[style*="background: #3B82F6"],
+button[style*="background:#3B82F6"],
+button[style*="background: linear-gradient(135deg, #3B82F6"],
+button[style*="background: linear-gradient(135deg, #667EEA"] {
+  background: #1a1a2e !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: #1a1a2e !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.15) !important;
+}
+.btn-primary:hover, button.btn-primary:hover, .btn-resolve:hover, .btn-run-checks:hover {
+  background: #2d3748 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ── Kill blue on search buttons ─────────────────────────────── */
+.search-bar button, .search-bar .search-btn,
+button[onclick*="search"],
+.filter-bar button:not(.btn-secondary):not(.btn-danger):not(.btn-success) {
+  background: #1a1a2e !important;
+  color: #fff !important;
+  border: none !important;
+}
+.search-bar button:hover { background: #2d3748 !important; }
+
+/* ── ALL input/select/textarea focus → gold ─────────────────── */
+input:focus, select:focus, textarea:focus,
+input[type="text"]:focus, input[type="email"]:focus,
+input[type="number"]:focus, input[type="date"]:focus,
+input[type="password"]:focus, input[type="tel"]:focus {
+  border-color: #b8966e !important;
+  box-shadow: 0 0 0 3px rgba(184,150,110,.13) !important;
+  outline: none !important;
+}
+
+/* ── Filter tabs — override ALL active states ────────────────── */
+.filter-tab.active, .order-tab.active, .gender-tab.active,
+.tab-btn.active, .nav-tab.active,
+a.filter-tab.active, button.filter-tab.active,
+a.order-tab.active, button.order-tab.active {
+  color: #1a1a2e !important;
+  border-bottom: 2px solid #b8966e !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+/* ── Stat card values — force dark ───────────────────────────── */
+.stat-value, .stat-value *,
+.stat-card .stat-value {
+  color: #1a1a2e !important;
+}
+
+/* ── Stat card left border — kill blue, use gold ─────────────── */
+.stat-card[style*="border-left"],
+.stat-card.medium { border-left-color: #b8966e !important; }
+.check-card.medium { border-left-color: #b8966e !important; background: #fffbf5 !important; }
+.severity-badge.medium { background: #b8966e !important; color: #fff !important; }
+
+/* ── Blue info boxes → warm ──────────────────────────────────── */
+div[style*="background: #DBEAFE"],
+div[style*="background:#DBEAFE"],
+div[style*="background: #EFF6FF"],
+.info-box[style*="3B82F6"],
+div[style*="border-left: 4px solid #3B82F6"],
+.settings-section[style*="#3B82F6"],
+.settings-section[style*="#DBEAFE"] {
+  background: #fffbf5 !important;
+  border-left-color: #b8966e !important;
+  color: #4a5568 !important;
+}
+
+/* ── Purple/gradient headers → dark ─────────────────────────── */
+.smart-header,
+.dashboard-header,
+div[style*="background: linear-gradient(135deg, #667EEA"],
+div[style*="background: linear-gradient(135deg, #6366f1"],
+.smart-header[style],
+.dashboard-header[style] {
+  background: linear-gradient(135deg, #16213e 0%, #1a2744 100%) !important;
+  background-image: none !important;
+}
+
+/* ── Pagination active → dark ────────────────────────────────── */
+.pagination .active,
+.pagination a.active,
+.pagination span[style*="#3B82F6"],
+.pagination span[style*="background: #3B82F6"] {
+  background: #1a1a2e !important;
+  color: #fff !important;
+  border-color: #1a1a2e !important;
+}
+
+/* ── Page loader spinner → gold ──────────────────────────────── */
+.page-loader .spinner,
+.spinner[class*="blue"] {
+  border-top-color: #b8966e !important;
+}
+
+/* ── Blue text links → gold ──────────────────────────────────── */
+a[style*="color: #3B82F6"],
+a[style*="color:#3B82F6"],
+a[style*="color: #667EEA"],
+span[style*="color: #3B82F6"] {
+  color: #b8966e !important;
+}
+
+/* ── Inline badge blue → dark ────────────────────────────────── */
+span[style*="background: #3B82F6"],
+span[style*="background:#3B82F6"] {
+  background: #1a1a2e !important;
+  color: #fff !important;
+  border-radius: 20px !important;
+}
+
+/* ── Filters container ───────────────────────────────────────── */
+.search-bar-container, .filters, .filter-container {
+  background: #fff !important;
+  border: 1px solid #e8ecf0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06) !important;
+}
+
+/* ── Product item ────────────────────────────────────────────── */
+.product-item { border: 1px solid #e8ecf0 !important; }
+.product-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1) !important; border-color: #d4b896 !important; }
+
+/* ── Upload area hover ───────────────────────────────────────── */
+.image-upload-area:hover, .upload-zone:hover {
+  border-color: #b8966e !important;
+  background: #fffbf5 !important;
+}
+
+/* ── Action cards hover ──────────────────────────────────────── */
+.quick-action-card:hover {
+  border-color: #d4b896 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1) !important;
+  transform: translateY(-2px) !important;
+  background: #fffbf5 !important;
+}
+
+/* ── order-tab border fix ────────────────────────────────────── */
+.order-tab, .filter-tab, .gender-tab {
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+/* ── header bar override (some pages have blue) ──────────────── */
+.header-bar, .page-header-bar,
+div[class*="header"][style*="background: #3B82F6"],
+div[class*="header"][style*="background: linear-gradient(135deg, #667EEA"] {
+  background: linear-gradient(135deg, #16213e 0%, #1a2744 100%) !important;
+}
+
+/* ── Mobile overrides ────────────────────────────────────────── */
+@media (max-width:768px) {
+  .order-tab, .gender-tab, .filter-tab { padding:9px 11px !important; font-size:12.5px !important; }
+  .quick-action-card { padding:14px !important; }
+  .quick-action-grid { grid-template-columns:1fr !important; }
+  .search-bar button { width:100% !important; }
+  .bulk-actions { flex-wrap:wrap !important; gap:8px !important; }
+  .btn-group > a, .btn-group > button { flex:1 !important; text-align:center !important; justify-content:center !important; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   LAYOUT FIX — Prevent double admin-content margin
+   ════════════════════════════════════════════════════════════ */
+.ac-inner { /* inner wrapper - no extra spacing needed */ }
+.admin-content > div > .page-header,
+.admin-content > .ac-inner > .page-header { margin-bottom: 20px; }
+
+/* Remove max-width constraints that break full-width layout */
+.admin-content > .ac-inner { max-width: none !important; }
+.admin-content form { max-width: none !important; }
+
+/* ════════════════════════════════════════════════════════════
+   STAT CARDS — Override ALL colorful inline gradient backgrounds
+   ════════════════════════════════════════════════════════════ */
+
+/* Target stat cards with inline gradient backgrounds in stats-grid */
+.stats-grid .stat-card[style*="background"],
+.stats-grid .stat-card[style*="linear-gradient"],
+div.stats-grid > div[style*="linear-gradient"],
+div.stats-grid > div[style*="background: linear-gradient"] {
+  background: var(--card) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* Override text color inside colored stat cards */
+.stats-grid .stat-card[style*="linear-gradient"] *,
+.stats-grid div[style*="linear-gradient"] * {
+  color: var(--text) !important;
+}
+.stats-grid .stat-card[style*="linear-gradient"] .stat-label,
+.stats-grid div[style*="linear-gradient"] [style*="font-size: 12px"],
+.stats-grid div[style*="linear-gradient"] [style*="opacity: 0.8"],
+.stats-grid div[style*="linear-gradient"] p {
+  color: var(--text-3) !important;
+  opacity: 1 !important;
+}
+
+/* Newsletter / feedback colored stat cards specifically */
+.stats-grid > div[style*="background: linear-gradient(135deg, #667eea"],
+.stats-grid > div[style*="background: linear-gradient(135deg, #667EEA"],
+.stats-grid > div[style*="background: linear-gradient(135deg, #11998e"],
+.stats-grid > div[style*="background: linear-gradient(135deg, #f093fb"],
+.stats-grid > div[style*="background: linear-gradient(135deg, #4facfe"],
+.stats-grid > div[style*="background: linear-gradient(135deg, #F59E0B"],
+.stats-grid > div[style*="background: linear-gradient(135deg, #3B82F6"],
+.stats-grid > div[style*="background: linear-gradient(135deg, #10B981"] {
+  background: var(--card) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+}
+
+/* Add top color bar to replaced stat cards */
+.stats-grid > div[style*="background: linear-gradient(135deg, #F59E0B"]::after,
+.stats-grid > div[style*="background: linear-gradient(135deg, #f093fb"]::after {
+  background: linear-gradient(90deg, #d97706, #f59e0b);
+}
+.stats-grid > div[style*="background: linear-gradient(135deg, #10B981"]::after,
+.stats-grid > div[style*="background: linear-gradient(135deg, #11998e"]::after {
+  background: linear-gradient(90deg, #059669, #34d399);
+}
+.stats-grid > div[style*="background: linear-gradient(135deg, #4facfe"]::after {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+.stats-grid > div::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 10px 10px 0 0;
+}
+
+/* ════════════════════════════════════════════════════════════
+   FEEDBACK PAGE — Override orange/blue/green cards
+   ════════════════════════════════════════════════════════════ */
+.stats-grid > div[style*="background: linear-gradient(135deg, #3B82F6"],
+.stats-grid > div[style*="background: linear-gradient(135deg, #3b82f6"] {
+  background: var(--card) !important;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SEO PAGE — Override blue action buttons 
+   ════════════════════════════════════════════════════════════ */
+.seo-action-btn,
+button[style*="background: linear-gradient(135deg, #3b82f6"],
+button[style*="background: linear-gradient(135deg, #3B82F6"] {
+  background: #1a1a2e !important;
+  color: #fff !important;
+}
+
+/* ════════════════════════════════════════════════════════════
+   MAX-WIDTH FIX — Remove content constraints
+   ════════════════════════════════════════════════════════════ */
+.admin-content .settings-container,
+.admin-content .content-wrapper,
+.admin-content .page-wrapper {
+  max-width: none !important;
+}
+
+/* Marquee max-width fix */
+.admin-content form[style*="max-width"],
+.admin-content > div[style*="max-width: 900px"],
+.admin-content > .ac-inner > div[style*="max-width"] {
+  max-width: none !important;
+}
+
+/* Newsletter email input max-width */
+.newsletter-email-input { max-width: none !important; }
+
+/* ════════════════════════════════════════════════════════════
+   SMART DASHBOARD — header should be dark
+   ════════════════════════════════════════════════════════════ */
+.smart-header {
+  background: linear-gradient(135deg, #16213e 0%, #1a2744 100%) !important;
+  color: #fff !important;
+  border-radius: var(--radius) !important;
+  padding: 24px 28px !important;
+  margin-bottom: 20px !important;
+}
+.smart-header h1 { color: #fff !important; font-size: 22px !important; font-weight: 800 !important; }
+.smart-header p  { color: rgba(255,255,255,.6) !important; font-size: 14px !important; }
+
+/* ════════════════════════════════════════════════════════════
+   HEADER h1 STYLE — Fix various page titles
+   ════════════════════════════════════════════════════════════ */
+.admin-content .header h1,
+.admin-content h1 {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.admin-content .header p,
+.admin-content h1 + p,
+.admin-content h1 + .subtitle {
+  font-size: 13px !important;
+  color: var(--text-3) !important;
+  margin-top: 3px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   EXPORT CSV / GREEN BUTTONS — Make consistent
+   ════════════════════════════════════════════════════════════ */
+button[style*="background: #10B981"],
+button[style*="background:#10B981"],
+a[style*="background: #10B981"],
+.btn[style*="background: #10B981"] {
+  background: var(--green) !important;
+  color: #fff !important;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SEARCH BUTTON — Align with brand
+   ════════════════════════════════════════════════════════════ */
+button[id*="search"], button[onclick*="search"],
+.search-btn, form button[type="submit"]:not(.btn-danger):not(.btn-secondary) {
+  background: #1a1a2e !important;
+  color: #fff !important;
+}
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE — Additional responsive fixes
+   ════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .stats-grid .stat-card, .stats-grid > div { padding: 14px 15px !important; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr !important; }
+}

@@ -1,0 +1,110 @@
+# robots.txt — Dorve.id
+# Updated: 2026
+
+# ── Block AI training bots ────────────────────────────────────
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# ── Googlebot (Google Search) ─────────────────────────────────
+User-agent: Googlebot
+
+# Allow product and category pages
+Allow: /pages/product-detail.php
+Allow: /pages/all-products.php
+Allow: /pages/new-collection.php
+Allow: /pages/our-story.php
+Allow: /pages/faq.php
+Allow: /pages/terms.php
+Allow: /pages/privacy-policy.php
+Allow: /pages/shipping-policy.php
+Allow: /public/
+Allow: /uploads/
+
+# Block admin & system
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /member/
+Disallow: /vendor/
+Disallow: /sessions/
+Disallow: /includes/
+Disallow: /config.php
+Disallow: /.env
+Disallow: /*.sql
+
+# Block cart/checkout (no SEO value)
+Disallow: /pages/cart.php
+Disallow: /pages/checkout.php
+Disallow: /pages/update-cart.php
+Disallow: /pages/add-to-cart.php
+Disallow: /pages/lang-switch.php
+
+# Block thin filter pages (multi-param) → prevent crawl waste
+Disallow: /pages/all-products.php?*size=*
+Disallow: /pages/all-products.php?*color=*
+Disallow: /pages/all-products.php?*min_price=*
+Disallow: /pages/all-products.php?*max_price=*
+Disallow: /pages/all-products.php?*sort=*
+Disallow: /pages/all-products.php?*page=*
+
+# Allow single-param filter (category or gender only — these have unique content)
+Allow: /pages/all-products.php?category=*
+Allow: /pages/all-products.php?gender=*
+
+# Block index.php (redirect ke / sudah canonical)
+Disallow: /index.php
+
+# ── Googlebot-Image ───────────────────────────────────────────
+User-agent: Googlebot-Image
+Allow: /uploads/
+Allow: /public/images/
+Disallow: /admin/
+
+# ── All other crawlers ────────────────────────────────────────
+User-agent: *
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /member/
+Disallow: /vendor/
+Disallow: /sessions/
+Disallow: /includes/
+Disallow: /config.php
+Disallow: /.env
+Disallow: /pages/cart.php
+Disallow: /pages/checkout.php
+Disallow: /pages/update-cart.php
+Disallow: /pages/add-to-cart.php
+
+Allow: /pages/product-detail.php
+Allow: /pages/all-products.php
+Allow: /public/
+Allow: /uploads/
+
+# ── Sitemap ───────────────────────────────────────────────────
+Sitemap: https://dorve.id/sitemap.xml

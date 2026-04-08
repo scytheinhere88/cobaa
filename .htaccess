@@ -1,0 +1,216 @@
+# PHP Settings moved to .user.ini
+# (php_value directives removed - may cause 500 error on some servers)
+
+# =============================================
+# SECURITY HEADERS (Production)
+# =============================================
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # XSS Protection
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Referrer Policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Remove server signature
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+    
+    # Content Security Policy - disabled for compatibility
+    # Header always set Content-Security-Policy "..."
+
+    # HSTS (force HTTPS for 1 year)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    
+    # Hide PHP version
+    Header unset X-Powered-By
+</IfModule>
+
+# Block access to sensitive files
+<FilesMatch "\.(env|sql|log|sh|bak|old|swp|git)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Block access to hidden files (except .well-known)
+<FilesMatch "^\.(?!well-known)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+
+
+# ========================================
+# PERFORMANCE OPTIMIZATION
+# ========================================
+
+# Enable GZIP Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Browser Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Images
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+
+    # CSS and JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+
+    # Fonts
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+
+    # Default
+    ExpiresDefault "access plus 1 week"
+</IfModule>
+
+# Cache Control Headers
+<IfModule mod_headers.c>
+    # Cache images for 1 year
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Cache CSS and JS for 1 month
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+    # Cache fonts for 1 year
+    <FilesMatch "\.(woff|woff2|ttf|otf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Don't cache HTML files
+    <FilesMatch "\.(html|php)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires 0
+    </FilesMatch>
+</IfModule>
+
+# Enable Keep-Alive
+<IfModule mod_headers.c>
+    Header set Connection keep-alive
+</IfModule>
+
+# HTTP/2 Server Push for critical resources
+<IfModule mod_headers.c>
+    <FilesMatch "\.php$">
+        Header add Link "</public/images/logo.png>; rel=preload; as=image"
+    </FilesMatch>
+</IfModule>
+
+# Remove ETags (use Cache-Control instead)
+<IfModule mod_headers.c>
+    Header unset ETag
+    FileETag None
+</IfModule>
+
+# ========================================
+# END PERFORMANCE OPTIMIZATION
+# ========================================
+
+# ========================================
+# SECURITY: BLOCK SENSITIVE FILES
+# ========================================
+
+# Block .env, config, composer, backup files
+<FilesMatch "(^\.env|^config\.php|^composer\.(json|lock)$|\.sql$|\.bak$|\.log$|\.ini$)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block hidden files (dotfiles) except .well-known
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+# Block sessions directory
+<IfModule mod_rewrite.c>
+    RewriteRule ^sessions(/.*)?$ - [F,L]
+</IfModule>
+
+# Block vendor directory from direct web access
+<IfModule mod_rewrite.c>
+    RewriteRule ^vendor(/.*)?$ - [F,L]
+</IfModule>
+
+# ========================================
+# END SECURITY: BLOCK SENSITIVE FILES
+# ========================================
+
+# Enable mod_rewrite
+RewriteEngine On
+RewriteBase /
+
+# Force HTTPS and WWW removal
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301,NE]
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Custom Error Pages
+ErrorDocument 404 /error-404.php
+ErrorDocument 503 /maintenance.php
+
+# Dynamic Sitemap (Auto-generate from database)
+RewriteRule ^sitemap\.xml$ sitemap-generator.php [L]
+
+# Exclude robots.txt, manifest.json and other static files
+RewriteCond %{REQUEST_URI} ^/robots\.txt$ [OR]
+RewriteCond %{REQUEST_URI} ^/manifest\.json$ [OR]
+RewriteCond %{REQUEST_URI} ^/favicon\.ico$ [OR]
+RewriteCond %{REQUEST_URI} ^/\.well-known/
+RewriteRule ^(.*)$ - [L]
+
+# IMPORTANT: Exclude admin, api, pages, auth, member directories from rewrite
+RewriteCond %{REQUEST_URI} ^/admin [OR]
+RewriteCond %{REQUEST_URI} ^/api [OR]
+RewriteCond %{REQUEST_URI} ^/pages [OR]
+RewriteCond %{REQUEST_URI} ^/auth [OR]
+RewriteCond %{REQUEST_URI} ^/member [OR]
+RewriteCond %{REQUEST_URI} ^/includes [OR]
+RewriteCond %{REQUEST_URI} ^/uploads [OR]
+RewriteCond %{REQUEST_URI} ^/public
+RewriteRule ^(.*)$ - [L]
+
+# Only allow homepage and specific root-level files, everything else is 404
+# This ensures that random URLs like /halaman-tidak-ada will show 404 page
+RewriteCond %{REQUEST_URI} !^/$
+RewriteCond %{REQUEST_URI} !^/index\.php$
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule .* - [R=404,L]

@@ -1,0 +1,30 @@
+{
+  "name": "Dorve.id - Toko Fashion Online Indonesia",
+  "short_name": "Dorve Store",
+  "description": "Toko fashion pria, wanita & unisex terlengkap di Indonesia. Koleksi streetwear premium dengan harga terjangkau.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/public/images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/public/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "shopping",
+    "lifestyle"
+  ],
+  "lang": "id-ID",
+  "dir": "ltr"
+}

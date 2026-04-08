@@ -1,0 +1,15 @@
+{
+    "name": "dorve/dorve-ecommerce",
+    "description": "Dorve E-commerce Platform",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "phpmailer/phpmailer": "^6.9",
+        "picqer/php-barcode-generator": "^2.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Dorve\\": "includes/"
+        }
+    }
+}

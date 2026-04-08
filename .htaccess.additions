@@ -1,0 +1,50 @@
+# ADDITIONAL SEO & PERFORMANCE OPTIMIZATIONS
+# Add these to your main .htaccess file if needed
+
+# ========================================
+# SEO OPTIMIZATIONS
+# ========================================
+
+# Redirect dynamic sitemap
+RewriteRule ^sitemap\.xml$ sitemap-generator.php [L]
+
+# Remove trailing slashes for clean URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [L,R=301]
+
+# Force lowercase URLs
+RewriteCond %{REQUEST_URI} [A-Z]
+RewriteRule ^(.*)$ ${lc:$1} [R=301,L]
+
+# ========================================
+# ADDITIONAL SECURITY HEADERS
+# ========================================
+
+<IfModule mod_headers.c>
+    # Strict Transport Security (HSTS)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Content Security Policy (Adjust based on your needs)
+    # Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: http:; font-src 'self' https://fonts.gstatic.com; connect-src 'self';"
+</IfModule>
+
+# ========================================
+# IMAGE OPTIMIZATION
+# ========================================
+
+# Serve WebP images when supported
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteCond %{REQUEST_FILENAME} (.*)\.(jpe?g|png)$
+    RewriteCond %1.webp -f
+    RewriteRule (.+)\.(jpe?g|png)$ $1.webp [T=image/webp,E=accept:1,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header append Vary Accept env=REDIRECT_accept
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType image/webp .webp
+</IfModule>

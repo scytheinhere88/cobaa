@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://dorve.id/</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Main Pages -->
+  <url>
+    <loc>https://dorve.id/pages/all-products.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/new-collection.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/our-story.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/faq.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/cart.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>always</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/terms.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/privacy-policy.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/shipping-policy.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <!-- Auth Pages -->
+  <url>
+    <loc>https://dorve.id/auth/login.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/auth/register.php</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Categories -->
+  <url>
+    <loc>https://dorve.id/pages/all-products.php?category=tops</loc>
+    <lastmod>2025-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/all-products.php?category=hoodies</loc>
+    <lastmod>2025-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/all-products.php?category=bottoms</loc>
+    <lastmod>2025-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/all-products.php?category=dresses</loc>
+    <lastmod>2025-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/all-products.php?category=jackets</loc>
+    <lastmod>2025-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/all-products.php?category=accessories</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/all-products.php?category=kids</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- All Products (Dynamic) -->
+  <url>
+    <loc>https://dorve.id/pages/product-detail.php?slug=celana-jeans-dorve</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://dorve.id/uploads/products/products/product_13_1775564282_0.jpg</image:loc>
+      <image:title>celana-jeans-dorve</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/product-detail.php?slug=hoddies-unisex-black-editio</loc>
+    <lastmod>2026-04-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://dorve.id/uploads/products/products/product_12_1765907384_0.png</image:loc>
+      <image:title>hoddies-unisex-black-editio</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/product-detail.php?slug=hoddies-man-black-edition</loc>
+    <lastmod>2025-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://dorve.id/uploads/products/products/product_11_1765907336_0.png</image:loc>
+      <image:title>hoddies-man-black-edition</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/product-detail.php?slug=hoddies-woman-black-edition</loc>
+    <lastmod>2025-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://dorve.id/uploads/products/products/product_10_1765907277_0.png</image:loc>
+      <image:title>hoddies-woman-black-edition</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/product-detail.php?slug=dorve-black-essential-series-alpha-bear-prime</loc>
+    <lastmod>2025-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://dorve.id/uploads/products/products/product_9_1765808278_0-desktop.webp</image:loc>
+      <image:title>dorve-black-essential-series-alpha-bear-prime</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/product-detail.php?slug=dorve-black-essential-series-shadow-cat-series</loc>
+    <lastmod>2025-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://dorve.id/uploads/products/products/product_8_1765808163_0-desktop.webp</image:loc>
+      <image:title>dorve-black-essential-series-shadow-cat-series</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://dorve.id/pages/product-detail.php?slug=dorve-black-essential-series-urban-bear-edition</loc>
+    <lastmod>2025-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://dorve.id/uploads/products/products/product_7_1765808037_0-desktop.webp</image:loc>
+      <image:title>dorve-black-essential-series-urban-bear-edition</image:title>
+    </image:image>
+  </url>
+
+</urlset>
